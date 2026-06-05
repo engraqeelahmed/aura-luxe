@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Chronos Obsidian - AURA AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Sora:wght@100..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "background": "#131313",
+                      "tertiary": "#cecece",
+                      "on-primary-container": "#554300",
+                      "tertiary-fixed": "#e2e2e2",
+                      "inverse-primary": "#735c00",
+                      "on-secondary-fixed": "#1c1b1b",
+                      "primary-container": "#d4af37",
+                      "on-background": "#e2e2e2",
+                      "on-primary": "#3c2f00",
+                      "surface-container-high": "#2a2a2a",
+                      "secondary": "#c8c6c5",
+                      "outline": "#99907c",
+                      "on-tertiary-container": "#434546",
+                      "primary": "#f2ca50",
+                      "inverse-on-surface": "#303030",
+                      "surface": "#131313",
+                      "outline-variant": "#4d4635",
+                      "inverse-surface": "#e2e2e2",
+                      "primary-fixed-dim": "#e9c349",
+                      "on-primary-fixed-variant": "#574500",
+                      "surface-dim": "#131313",
+                      "on-error-container": "#ffdad6",
+                      "secondary-fixed": "#e5e2e1",
+                      "on-tertiary-fixed-variant": "#454747",
+                      "on-primary-fixed": "#241a00",
+                      "surface-tint": "#e9c349",
+                      "on-tertiary-fixed": "#1a1c1c",
+                      "surface-bright": "#393939",
+                      "error-container": "#93000a",
+                      "surface-container-low": "#1b1b1b",
+                      "on-tertiary": "#2f3131",
+                      "tertiary-container": "#b2b3b3",
+                      "on-secondary-fixed-variant": "#474746",
+                      "on-secondary": "#313030",
+                      "surface-container-highest": "#353535",
+                      "on-surface-variant": "#d0c5af",
+                      "error": "#ffb4ab",
+                      "secondary-fixed-dim": "#c8c6c5",
+                      "secondary-container": "#474746",
+                      "on-secondary-container": "#b7b5b4",
+                      "on-error": "#690005",
+                      "surface-variant": "#353535",
+                      "on-surface": "#e2e2e2",
+                      "surface-container-lowest": "#0e0e0e",
+                      "tertiary-fixed-dim": "#c6c6c7",
+                      "primary-fixed": "#ffe088",
+                      "surface-container": "#1f1f1f"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-mobile": "20px",
+                      "margin-desktop": "80px",
+                      "unit": "8px",
+                      "container-max": "1440px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "display-lg": [
+                              "Playfair Display"
+                      ],
+                      "label-sm": [
+                              "Sora"
+                      ],
+                      "body-lg": [
+                              "Sora"
+                      ],
+                      "headline-lg": [
+                              "Playfair Display"
+                      ],
+                      "body-md": [
+                              "Sora"
+                      ],
+                      "headline-md": [
+                              "Playfair Display"
+                      ],
+                      "display-lg-mobile": [
+                              "Playfair Display"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg": [
+                              "64px",
+                              {
+                                      "lineHeight": "72px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.1em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "40px",
+                              {
+                                      "lineHeight": "48px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Thin scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 55, 0.3);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(212, 175, 55, 0.6);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<header class="bg-surface/60 backdrop-blur-xl fixed top-0 w-full z-50 border-b border-white/10 shadow-2xl flex justify-between items-center px-margin-desktop py-unit w-full md:flex hidden" id="top-nav">
+<div class="flex gap-8 items-center font-body-md text-label-sm uppercase tracking-widest">
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 hover:backdrop-blur-3xl hover:bg-white/5 transition-all px-2 py-1" href="#">Collections</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 hover:backdrop-blur-3xl hover:bg-white/5 transition-all px-2 py-1" href="#">Bespoke AI</a>
+<a class="text-primary border-b border-primary pb-1 hover:backdrop-blur-3xl hover:bg-white/5 transition-all px-2 py-1" href="#">Atelier</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 hover:backdrop-blur-3xl hover:bg-white/5 transition-all px-2 py-1" href="#">Heritage</a>
+</div>
+<div class="font-headline-md text-headline-md text-primary tracking-tighter">AURA AI</div>
+<div class="flex gap-4 items-center">
+<button aria-label="language" class="text-primary scale-95 active:scale-90 transition-transform p-2 hover:bg-white/5 rounded-full">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">language</span>
+</button>
+<button aria-label="shopping_bag" class="text-primary scale-95 active:scale-90 transition-transform p-2 hover:bg-white/5 rounded-full">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">shopping_bag</span>
+</button>
+<button aria-label="account_circle" class="text-primary scale-95 active:scale-90 transition-transform p-2 hover:bg-white/5 rounded-full">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Mobile Header Fallback (Since TopNavBar layout specifies md:flex hidden naturally typically but JSON didn't give mobile variant, we make a simple mobile header) -->
+<header class="bg-surface/60 backdrop-blur-xl fixed top-0 w-full z-50 border-b border-white/10 shadow-2xl flex justify-between items-center px-margin-mobile py-unit w-full md:hidden">
+<button class="text-primary p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="font-headline-md text-headline-md text-primary tracking-tighter">AURA AI</div>
+<button aria-label="shopping_bag" class="text-primary p-2">
+<span class="material-symbols-outlined">shopping_bag</span>
+</button>
+</header>
+<main class="pt-[100px] pb-20">
+<!-- Hero Product Section -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-gutter mt-12 mb-32">
+<!-- Left: Interactive Viewer -->
+<div class="lg:col-span-7 relative h-[614px] lg:h-[819px] rounded-2xl overflow-hidden glass-card flex items-center justify-center group" id="product-viewer">
+<img alt="Chronos Obsidian Luxury Watch" class="w-full h-full object-cover opacity-80 mix-blend-lighten transition-transform duration-1000 group-hover:scale-105" data-alt="A macro, ultra-high-definition studio shot of an exquisite luxury watch named Chronos Obsidian. The timepiece features a brushed obsidian dark metal case with intricate gold accents and exposed tourbillon mechanics. It rests on a glossy black plinth against a pure black void background. Dramatic, highly focused cinematic lighting creates sharp golden highlights on the dial and bezel, conveying ultra-luxury and precision engineering." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhYvZO8k8F6tOPZ44s6t5jtQTklKbgbSUdHqFC5_0r_q4qGQymsCf8ZCmbHoEbr4vljHDPgnoBgikBof1yl9Bg9OTjZGG5fKvwXNBKcGSXdtos1xJ58r7vkZd9w6ev65a9yLjG4YYVI6oGUpfVM4E9CjlzrHV5uvsYO4TIcEpvm_3HlckFPAbxQ0AnwNLL57xp-Vzj7VpzkgsV1KSmkJ-XWLhIRnzRuNXbOOXsnYD5H-SyllZ0CIwk9Km2WdpfnEdxs0Pn3_6LbcY"/>
+<!-- Viewer Controls Overlay -->
+<div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-6 bg-surface/80 backdrop-blur-md px-6 py-3 rounded-full border border-white/10 z-10">
+<button class="text-on-surface-variant hover:text-primary transition-colors flex flex-col items-center gap-1 group">
+<span class="material-symbols-outlined text-sm group-hover:scale-110 transition-transform">zoom_in</span>
+</button>
+<div class="w-px h-6 bg-white/10"></div>
+<div class="flex items-center gap-2 text-primary font-body-md text-label-sm tracking-widest uppercase">
+<span class="material-symbols-outlined text-lg animate-pulse">360</span>
+                        Rotate
+                    </div>
+<div class="w-px h-6 bg-white/10"></div>
+<button class="text-on-surface-variant hover:text-primary transition-colors flex flex-col items-center gap-1 group">
+<span class="material-symbols-outlined text-sm group-hover:scale-110 transition-transform">zoom_out</span>
+</button>
+</div>
+<!-- Ambient Glow Behind Image -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 bg-primary/5 blur-[120px] rounded-full pointer-events-none -z-10"></div>
+</div>
+<!-- Right: Product Details -->
+<div class="lg:col-span-5 flex flex-col justify-center py-8 lg:py-0 lg:pl-12 product-details-anim">
+<div class="mb-2 font-body-md text-label-sm text-primary tracking-[0.2em] uppercase">Bespoke Collection</div>
+<h1 class="font-headline-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-4 leading-tight">Chronos Obsidian</h1>
+<div class="font-body-md text-headline-md text-primary-container mb-8">$24,500 <span class="text-label-sm text-on-surface-variant tracking-normal ml-2">USD</span></div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-10 border-l border-primary/30 pl-6">
+                    A masterclass in horological engineering. The Chronos Obsidian bridges the void between heritage mechanics and vanguard materials. Forged in pressurized environments, the obsidian case absorbs light, while the gilded tourbillon orchestrates time with relentless precision. An artifact for the architect of tomorrow.
+                </p>
+<!-- Configuration Options -->
+<div class="space-y-8 mb-12">
+<!-- Material -->
+<div>
+<div class="flex justify-between items-center mb-4">
+<label class="font-body-md text-label-sm text-on-surface uppercase tracking-widest">Case Material</label>
+<span class="font-body-md text-label-sm text-primary-container">Obsidian</span>
+</div>
+<div class="flex gap-4">
+<button class="w-12 h-12 rounded-full border border-primary p-1 focus:outline-none focus:ring-1 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background transition-all group">
+<span class="block w-full h-full rounded-full bg-gradient-to-br from-[#1a1a1a] to-[#0a0a0a] shadow-inner"></span>
+</button>
+<button class="w-12 h-12 rounded-full border border-surface-variant p-1 hover:border-primary/50 focus:outline-none transition-all group">
+<span class="block w-full h-full rounded-full bg-gradient-to-br from-[#d4af37] to-[#8a7224] opacity-50 group-hover:opacity-100 transition-opacity"></span>
+</button>
+<button class="w-12 h-12 rounded-full border border-surface-variant p-1 hover:border-primary/50 focus:outline-none transition-all group">
+<span class="block w-full h-full rounded-full bg-gradient-to-br from-[#e5e4e2] to-[#b0b0b0] opacity-50 group-hover:opacity-100 transition-opacity"></span>
+</button>
+</div>
+</div>
+<!-- Band -->
+<div>
+<div class="flex justify-between items-center mb-4">
+<label class="font-body-md text-label-sm text-on-surface uppercase tracking-widest">Band Type</label>
+<span class="font-body-md text-label-sm text-primary-container">Leather</span>
+</div>
+<div class="flex gap-4">
+<button class="flex-1 py-3 border border-primary bg-primary/5 text-primary font-body-md text-label-sm uppercase tracking-widest rounded-sm transition-colors">
+                                Leather
+                            </button>
+<button class="flex-1 py-3 border border-surface-variant text-on-surface-variant hover:border-primary/50 hover:text-primary font-body-md text-label-sm uppercase tracking-widest rounded-sm transition-colors">
+                                Metal
+                            </button>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex flex-col gap-4">
+<div class="flex gap-4 items-stretch h-14">
+<!-- Quantity -->
+<div class="w-24 border-b border-surface-variant flex items-center justify-between px-2 focus-within:border-primary transition-colors">
+<button class="text-on-surface-variant hover:text-primary material-symbols-outlined text-sm">remove</button>
+<span class="font-body-md text-body-md text-on-surface">1</span>
+<button class="text-on-surface-variant hover:text-primary material-symbols-outlined text-sm">add</button>
+</div>
+<!-- Primary CTA -->
+<button class="flex-1 bg-primary-container text-[#000000] font-body-md text-label-sm uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-primary transition-colors duration-300">
+                            Add to Atelier
+                            <span class="material-symbols-outlined text-sm">east</span>
+</button>
+</div>
+<!-- Secondary CTA -->
+<button class="w-full h-14 glass-card border-primary/30 text-primary font-body-md text-label-sm uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-primary/5 transition-all duration-300 relative overflow-hidden group">
+<span class="relative z-10">Buy Now</span>
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-primary/10 to-transparent -translate-x-[100%] group-hover:animate-[shimmer_1.5s_infinite]"></div>
+</button>
+</div>
+<div class="mt-8 flex items-center justify-center gap-8 text-on-surface-variant border-t border-white/5 pt-6">
+<div class="flex items-center gap-2 font-body-md text-label-sm">
+<span class="material-symbols-outlined text-lg">local_shipping</span>
+                        Global Courier
+                    </div>
+<div class="flex items-center gap-2 font-body-md text-label-sm">
+<span class="material-symbols-outlined text-lg">verified</span>
+                        Lifetime Authenticity
+                    </div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-background w-full relative overflow-hidden border-t border-surface-variant flat no shadows">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop py-20 w-full">
+<div class="col-span-1 md:col-span-4 font-headline-lg text-headline-lg text-primary mb-gutter">
+                AURA AI
+            </div>
+<div class="flex flex-col gap-4">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">The Brand Story</a>
+</div>
+<div class="flex flex-col gap-4">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">GCC Shipping</a>
+</div>
+<div class="flex flex-col gap-4">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Returns &amp; Exchange</a>
+</div>
+<div class="flex flex-col gap-4">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+</div>
+<div class="col-span-1 md:col-span-4 mt-12 pt-8 border-t border-white/5 text-center font-body-md text-label-sm text-on-surface-variant tracking-widest uppercase">
+                © 2024 AURA LUXE. ALL RIGHTS RESERVED.
+            </div>
+</div>
+</footer>
+<!-- Persistent AI Chatbot Widget -->
+<div class="fixed bottom-8 right-8 z-50 group cursor-pointer">
+<div class="w-16 h-16 rounded-full glass-card flex items-center justify-center shadow-[0_20px_50px_rgba(0,0,0,0.5)] border-primary/20 group-hover:border-primary/50 transition-all duration-500 group-hover:scale-105">
+<span class="material-symbols-outlined text-primary text-2xl group-hover:rotate-12 transition-transform duration-300" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="absolute bottom-full right-0 mb-4 w-64 glass-card p-4 rounded-2xl opacity-0 translate-y-4 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-300 shadow-[0_20px_50px_rgba(0,0,0,0.5)] origin-bottom-right">
+<div class="font-body-md text-label-sm text-primary uppercase tracking-widest mb-2 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                AURA AI Concierge
+            </div>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mb-4">How may I assist you in configuring your Chronos Obsidian today?</p>
+<div class="relative">
+<input class="w-full bg-transparent border-b border-surface-variant text-on-surface font-body-md text-sm py-2 focus:outline-none focus:border-primary transition-colors placeholder:text-on-surface-variant/50" placeholder="Ask anything..." type="text"/>
+<button class="absolute right-0 top-1/2 -translate-y-1/2 text-primary">
+<span class="material-symbols-outlined text-sm">send</span>
+</button>
+</div>
+</div>
+</div>
+<style>
+        @keyframes shimmer {
+            100% {
+                transform: translateX(100%);
+            }
+        }
+    </style>
+<script>
+        // Simple GSAP entrance animation
+        document.addEventListener("DOMContentLoaded", (event) => {
+            gsap.from(".product-details-anim", {
+                y: 30,
+                opacity: 0,
+                duration: 1.2,
+                ease: "power3.out",
+                delay: 0.2
+            });
+            
+            gsap.from("#product-viewer", {
+                scale: 0.95,
+                opacity: 0,
+                duration: 1.5,
+                ease: "power2.out"
+            });
+        });
+    </script>
+</body></html>

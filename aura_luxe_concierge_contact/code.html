@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura Luxe | Concierge</title>
+<!-- Google Fonts: Sora and Playfair Display -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Sora:wght@100..800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Theme Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#e9c349",
+                    "tertiary": "#cecece",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "on-secondary-fixed-variant": "#474746",
+                    "error-container": "#93000a",
+                    "surface-container-highest": "#353535",
+                    "on-primary-fixed": "#241a00",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-tertiary": "#2f3131",
+                    "outline": "#99907c",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "on-tertiary-fixed-variant": "#454747",
+                    "surface-container-low": "#1b1b1b",
+                    "primary-fixed": "#ffe088",
+                    "on-secondary": "#313030",
+                    "tertiary-fixed": "#e2e2e2",
+                    "inverse-on-surface": "#303030",
+                    "on-background": "#e2e2e2",
+                    "error": "#ffb4ab",
+                    "secondary": "#c8c6c5",
+                    "inverse-primary": "#735c00",
+                    "primary": "#f2ca50",
+                    "on-secondary-container": "#b7b5b4",
+                    "surface": "#131313",
+                    "secondary-fixed": "#e5e2e1",
+                    "on-error": "#690005",
+                    "background": "#131313",
+                    "secondary-container": "#474746",
+                    "on-primary-fixed-variant": "#574500",
+                    "on-primary-container": "#554300",
+                    "surface-container": "#1f1f1f",
+                    "tertiary-container": "#b2b3b3",
+                    "on-primary": "#3c2f00",
+                    "inverse-surface": "#e2e2e2",
+                    "surface-dim": "#131313",
+                    "on-surface": "#e2e2e2",
+                    "surface-tint": "#e9c349",
+                    "tertiary-fixed-dim": "#c6c6c7",
+                    "on-surface-variant": "#d0c5af",
+                    "surface-variant": "#353535",
+                    "primary-container": "#d4af37",
+                    "surface-container-high": "#2a2a2a",
+                    "on-error-container": "#ffdad6",
+                    "outline-variant": "#4d4635",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "on-tertiary-container": "#434546",
+                    "surface-bright": "#393939"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "gutter": "24px",
+                    "margin-desktop": "80px",
+                    "container-max": "1440px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Sora"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "body-lg": ["Sora"],
+                    "headline-lg": ["Playfair Display"],
+                    "headline-md": ["Playfair Display"],
+                    "body-md": ["Sora"],
+                    "display-lg": ["Playfair Display"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                    "display-lg-mobile": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                    "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                    "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                    "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                    "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                    "display-lg": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        /* Custom Utilities for Glassmorphism & Details */
+        .glass-panel {
+            background-color: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            border-left: 1px solid rgba(255, 255, 255, 0.05);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .input-minimal {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 0;
+            color: var(--color-on-surface);
+            transition: all 0.3s ease;
+        }
+        
+        .input-minimal:focus {
+            outline: none;
+            box-shadow: none;
+            border-color: #d4af37; /* primary-container */
+        }
+        
+        .input-minimal::placeholder {
+            color: rgba(208, 197, 175, 0.4); /* on-surface-variant subtle */
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 10px;
+        }
+
+        /* Ambient Background Effect */
+        .ambient-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, rgba(19, 19, 19, 0) 70%);
+            top: -10%;
+            right: -10%;
+            z-index: -1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased selection:bg-primary-container/30 relative overflow-x-hidden">
+<div class="ambient-glow"></div>
+<!-- TopNavBar (Shared Component) -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/10">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop h-20 w-full">
+<!-- Navigation Links (Left on LTR, responsive hidden on mobile if full nav requested, but JSON says TopNavBar has these) -->
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Collections</a>
+<!-- Active Nav Item based on intent (Locations/Contact matches Boutique intent) -->
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-primary border-b border-primary pb-1 hover:text-primary transition-colors duration-300 opacity-80" href="#">Boutique</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Journal</a>
+</div>
+<!-- Brand Logo -->
+<div class="flex-1 md:flex-none text-center">
+<a class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary tracking-tighter" href="#">Aura Luxe</a>
+</div>
+<!-- Trailing Icons -->
+<div class="flex gap-6 items-center">
+<button class="text-primary hover:text-primary transition-colors duration-300">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+</button>
+<button class="text-primary hover:text-primary transition-colors duration-300">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</button>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="pt-32 pb-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Page Header -->
+<header class="text-center mb-16 md:mb-24">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4">Concierge</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">An exclusive channel for personalized inquiries, bespoke requests, and private boutique appointments.</p>
+</header>
+<!-- Asymmetric Bento Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Primary Interaction (Form & WhatsApp) -->
+<div class="lg:col-span-7 flex flex-col gap-gutter">
+<!-- Contact Form Glass Card -->
+<div class="glass-panel rounded-2xl p-8 md:p-12 relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-b from-white/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+<h2 class="font-headline-md text-headline-md text-primary mb-8">Direct Inquiry</h2>
+<form class="flex flex-col gap-8">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="flex flex-col">
+<label class="font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase tracking-widest" for="name">Full Name</label>
+<input class="input-minimal font-body-md text-body-md pb-2" id="name" placeholder="Your formal name" type="text"/>
+</div>
+<div class="flex flex-col">
+<label class="font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase tracking-widest" for="email">Email Address</label>
+<input class="input-minimal font-body-md text-body-md pb-2" id="email" placeholder="For our correspondence" type="email"/>
+</div>
+</div>
+<div class="flex flex-col">
+<label class="font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase tracking-widest" for="subject">Subject of Inquiry</label>
+<input class="input-minimal font-body-md text-body-md pb-2" id="subject" placeholder="E.g., Bespoke Commission, Appointment" type="text"/>
+</div>
+<div class="flex flex-col">
+<label class="font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase tracking-widest" for="message">Message</label>
+<textarea class="input-minimal font-body-md text-body-md pb-2 resize-none" id="message" placeholder="Detail your request..." rows="4"></textarea>
+</div>
+<div class="mt-4">
+<button class="w-full md:w-auto bg-primary-container text-on-primary-container font-label-sm text-label-sm uppercase tracking-widest py-4 px-10 rounded-full hover:bg-primary transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.1)] hover:shadow-[0_0_30px_rgba(212,175,55,0.2)]" type="button">
+                                Submit Request
+                            </button>
+</div>
+</form>
+</div>
+<!-- Instant Connect Glass Card -->
+<div class="glass-panel rounded-2xl p-8 flex flex-col md:flex-row items-center justify-between gap-6 border-l-4 border-l-primary-container">
+<div>
+<h3 class="font-body-lg text-body-lg text-on-surface mb-1">Immediate Assistance</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Connect with a dedicated client advisor instantly.</p>
+</div>
+<button class="shrink-0 border border-primary-container text-primary flex items-center gap-3 py-3 px-6 rounded-full hover:bg-primary-container/10 transition-colors font-label-sm text-label-sm uppercase tracking-widest">
+<span class="material-symbols-outlined text-xl" data-icon="chat_bubble">chat_bubble</span>
+                        WhatsApp Connect
+                    </button>
+</div>
+</div>
+<!-- Right Column: Physical Presence -->
+<div class="lg:col-span-5 flex flex-col gap-gutter">
+<h2 class="font-headline-md text-headline-md text-primary mb-2 px-2">Our Sanctuaries</h2>
+<!-- Location 1 -->
+<div class="glass-panel rounded-2xl overflow-hidden group cursor-pointer">
+<div class="h-32 w-full relative overflow-hidden">
+<div class="absolute inset-0 bg-surface-variant/50 mix-blend-multiply z-10 group-hover:bg-transparent transition-colors duration-500"></div>
+<img alt="Doha Boutique Interior" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 filter grayscale group-hover:grayscale-0 sepia-[.3]" data-alt="A moody, architectural interior shot of a luxury boutique in Doha. The scene is dominated by deep obsidian shadows and sleek glass surfaces, illuminated by striking, warm gold accent lighting. The minimalist display features highly polished surfaces reflecting the golden hues. The atmosphere is quiet, exclusive, and undeniably premium." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9p0wpZdxCMmVxkv__rfOEyydmpVLXKt27p17PPujF2gUaUxZvYDF3WVvr0oU2Y5pf1ns5GB-M0p6cnClszVCy9pFCq658-fNuj0jqQj1YNJGALQxeZI1jMupzhyf54MmoewoCsSVAjvK0sXkQ0JIb5krlAv-9EdjblLiAoTCT2hlUqaT0pmG2SBmYT47PvBDWYWyKWO79iqCDg0w1EcTxfIU649qTHN1B3g5R_d7RvZGlA8On9hIiPoaSUnBDAFyDEIeABLBNwP8"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-body-lg text-body-lg text-on-surface">Doha Design District</h3>
+<span class="material-symbols-outlined text-primary-container text-sm" data-icon="location_on">location_on</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mb-4">Msheireb Downtown, Doha, Qatar</p>
+<div class="flex items-center gap-4">
+<a class="text-primary-container hover:text-primary transition-colors font-label-sm text-label-sm uppercase tracking-widest border-b border-transparent hover:border-primary pb-1" href="#">Book Visit</a>
+</div>
+</div>
+</div>
+<!-- Location 2 -->
+<div class="glass-panel rounded-2xl overflow-hidden group cursor-pointer">
+<div class="h-32 w-full relative overflow-hidden">
+<div class="absolute inset-0 bg-surface-variant/50 mix-blend-multiply z-10 group-hover:bg-transparent transition-colors duration-500"></div>
+<img alt="Dubai Boutique Entrance" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 filter grayscale group-hover:grayscale-0 sepia-[.3]" data-alt="A sophisticated, high-end retail entrance in a luxury mall in Dubai. The aesthetic is extremely dark and moody, relying on deep blacks and subtle textures of brushed metal and dark marble. A single, glowing gold geometric display element draws the eye. The lighting is dramatic and directional, creating a sense of a private, exclusive gallery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7d5dcTg_30h6D8rG7X2hCrL92UZ9QYKdIwvIkmSUnqfwSFZDDBEJmVYEeeOFb2JIqnM3bI7FpFu9IiXKKsINTOF-vZLwXPbCJBnuzaW7FaWUMHGxxPwSHPk4Sqvc0nESShQdSKLAYKJEiTNah4W05DDmlQrM5-9ZIL3Uu-MgvDzvXR7gPABgt6pJEFWBVgG9VxvUfi8sm2PtOS4No4cSjeGPcCvjnA0jZHEJ9yu9tu05r_I6R8hiwF97sXujmv7GhaT1j7lMrs2s"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-body-lg text-body-lg text-on-surface">Dubai Mall</h3>
+<span class="material-symbols-outlined text-primary-container text-sm" data-icon="location_on">location_on</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mb-4">Fashion Avenue, Ground Floor, UAE</p>
+<div class="flex items-center gap-4">
+<a class="text-primary-container hover:text-primary transition-colors font-label-sm text-label-sm uppercase tracking-widest border-b border-transparent hover:border-primary pb-1" href="#">Book Visit</a>
+</div>
+</div>
+</div>
+<!-- Location 3 -->
+<div class="glass-panel rounded-2xl overflow-hidden group cursor-pointer">
+<div class="h-32 w-full relative overflow-hidden">
+<div class="absolute inset-0 bg-surface-variant/50 mix-blend-multiply z-10 group-hover:bg-transparent transition-colors duration-500"></div>
+<img alt="Riyadh VIP Room" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 filter grayscale group-hover:grayscale-0 sepia-[.3]" data-alt="An intimate, ultra-luxury consultation room within a high-end boutique in Riyadh. The color palette is strictly void-black and warm, brushed gold. A sleek, minimal table sits in the center, reflecting soft overhead spotlighting. The background consists of frosted glass panels that create a sense of depth and privacy in a profoundly elegant setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZhux5Wrt7gO0bSCdv6ki8Ns5JRT3fiEOHiQQnFh_NHAigbiavLPfGkbwMSQ9IKiGgteABLuUK9WDq9cSqE8fJPzNGtIhBadhBzAK3ArXUNUYQk23N-Z6g3Ghj-r-j3yLW80npRhghksQr10h0ODujPKm79r8oALd7GC4f2da4BgVfejaZcdREZPIL-yWiKFuNPZULEU_CBXUDBiQh-OLM4jy3ub545lnd2nYzMAY4zb1_lEsu83BUo6TKap_jjyWj0eGMLvaeODg"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-body-lg text-body-lg text-on-surface">Via Riyadh</h3>
+<span class="material-symbols-outlined text-primary-container text-sm" data-icon="location_on">location_on</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mb-4">Al Hada, Riyadh, Saudi Arabia</p>
+<div class="flex items-center gap-4">
+<a class="text-primary-container hover:text-primary transition-colors font-label-sm text-label-sm uppercase tracking-widest border-b border-transparent hover:border-primary pb-1" href="#">Book Visit</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="bg-surface w-full border-t border-white/5">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-16 max-w-container-max mx-auto">
+<!-- Brand Column -->
+<div class="col-span-2 md:col-span-1 flex flex-col gap-6">
+<span class="font-display-lg text-headline-lg text-primary">Aura Luxe</span>
+<p class="font-body-md text-body-md text-on-surface-variant opacity-80">© 2024 Aura Luxe. All rights reserved.</p>
+</div>
+<!-- Links Layout -->
+<div class="flex flex-col gap-4">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline transition-all duration-300" href="#">Brand Story</a>
+<a class="font-body-md text-body-md text-primary transition-all duration-300" href="#">Boutique Finder</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline transition-all duration-300" href="#">Shipping &amp; Returns</a>
+</div>
+<div class="flex flex-col gap-4">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline transition-all duration-300" href="#">Legal Policies</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline transition-all duration-300" href="#">Privacy</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline transition-all duration-300" href="#">Sustainability</a>
+</div>
+<!-- Minimal Spacer for 4th col if needed based on JSON, but logic handles it visually -->
+</div>
+</footer>
+</body></html>

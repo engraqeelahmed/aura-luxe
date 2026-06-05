@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura Luxe - Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Sora:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#2f3131",
+                        "surface-container": "#1f1f1f",
+                        "error": "#ffb4ab",
+                        "on-primary": "#3c2f00",
+                        "on-primary-fixed-variant": "#574500",
+                        "surface-bright": "#393939",
+                        "inverse-primary": "#735c00",
+                        "surface-container-highest": "#353535",
+                        "surface-container-low": "#1b1b1b",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-error-container": "#ffdad6",
+                        "primary": "#f2ca50",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "on-error": "#690005",
+                        "tertiary-fixed": "#e2e2e2",
+                        "secondary": "#c8c6c5",
+                        "error-container": "#93000a",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "inverse-on-surface": "#303030",
+                        "outline": "#99907c",
+                        "on-secondary-fixed-variant": "#474746",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "surface-variant": "#353535",
+                        "on-background": "#e2e2e2",
+                        "secondary-fixed": "#e5e2e1",
+                        "tertiary-container": "#b2b3b3",
+                        "secondary-container": "#474746",
+                        "tertiary": "#cecece",
+                        "on-surface-variant": "#d0c5af",
+                        "on-primary-container": "#554300",
+                        "surface-dim": "#131313",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "on-tertiary-container": "#434546",
+                        "outline-variant": "#4d4635",
+                        "background": "#131313",
+                        "primary-fixed-dim": "#e9c349",
+                        "inverse-surface": "#e2e2e2",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "primary-container": "#d4af37",
+                        "on-secondary-container": "#b7b5b4",
+                        "on-primary-fixed": "#241a00",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-tint": "#e9c349",
+                        "on-secondary": "#313030",
+                        "primary-fixed": "#ffe088",
+                        "surface": "#131313",
+                        "on-surface": "#e2e2e2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "margin-mobile": "20px",
+                        "container-max": "1440px",
+                        "gutter": "24px",
+                        "margin-desktop": "80px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Playfair Display"],
+                        "body-lg": ["Sora"],
+                        "label-sm": ["Sora"],
+                        "display-lg": ["Playfair Display"],
+                        "body-md": ["Sora"],
+                        "headline-md": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "display-lg-mobile": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "display-lg": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-surface');
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass-panel {
+            background: rgba(19, 19, 19, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .luxury-gradient {
+            background: linear-gradient(180deg, rgba(19,19,19,0) 0%, rgba(19,19,19,1) 100%);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface overflow-x-hidden">
+<!-- TopNavBar (Shared Component) -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/10 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-20 w-full flat no shadows transition-all duration-300">
+<!-- Mobile Menu Icon (Hidden on Desktop) -->
+<button class="md:hidden text-primary hover:text-primary transition-colors duration-300 p-2">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<a class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary tracking-tighter mx-auto md:mx-0" href="#">Aura Luxe</a>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-primary border-b border-primary pb-1 Active: opacity-80 transition-opacity" href="#">Collections</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Boutique</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Journal</a>
+</div>
+<div class="flex gap-4 items-center">
+<button class="text-primary hover:text-primary transition-colors duration-300 p-2">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+</button>
+<button class="hidden md:block text-primary hover:text-primary transition-colors duration-300 p-2">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</button>
+</div>
+</nav>
+<!-- Mobile Navigation Menu (Overlay) - Initially Hidden -->
+<div class="fixed inset-0 bg-background/95 backdrop-blur-2xl z-[60] flex-col justify-center items-center gap-8 hidden opacity-0 transition-opacity duration-300" id="mobile-menu">
+<button class="absolute top-6 right-margin-mobile text-primary p-2" id="close-menu">
+<span class="material-symbols-outlined text-3xl" data-icon="close">close</span>
+</button>
+<a class="font-display-lg-mobile text-display-lg-mobile text-primary" href="#">Collections</a>
+<a class="font-display-lg-mobile text-display-lg-mobile text-on-surface-variant" href="#">Boutique</a>
+<a class="font-display-lg-mobile text-display-lg-mobile text-on-surface-variant" href="#">Journal</a>
+<a class="font-display-lg-mobile text-display-lg-mobile text-on-surface-variant" href="#">Account</a>
+</div>
+<!-- Hero Section -->
+<header class="relative h-screen w-full flex items-center justify-center overflow-hidden pt-20">
+<div class="absolute inset-0 z-0">
+<img alt="Aura Luxe Hero" class="w-full h-full object-cover opacity-60" data-alt="A dramatic, high-contrast close-up of a luxury mechanical watch mechanism, glowing with golden and amber hues against a void-black background. The intricate gears and polished metallic surfaces are rendered in hyper-realistic 3D, creating a sense of immense depth and precision. Soft, directional lighting highlights the flawless craftsmanship, fitting the midnight gilded narrative aesthetic perfectly." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBD8OqLJ_7TVPtAdpYpNFLCtfFekD4QrtneF5d4S0VZoHYUgMS9RAOOqxxSTfNybNAQUgG1RV7vwFL1zyVQVZ6qDqjNo1f21IA6Ktd8Sj_brFnQZiEn970E-neVHcKHbrAwJpN_jP5aHeSp-gpLx_ReiQFlgXw8UX4kUhNMVdlPBM25KBmC2xlAqgbYkyHga8lzC9nAnBG4F3kHGlCVGF9dQGrTHHEVgxboD9fY5hH2vjXZhIUU96tf8J8hgdSeY3foSPEPib8E2_o"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
+</div>
+<div class="relative z-10 text-center px-margin-mobile flex flex-col items-center gap-6 mt-20">
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-primary max-w-sm mx-auto leading-tight">
+                Timeless Precision
+            </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xs mx-auto">
+                Discover the new Vanguard collection. Engineered for the extraordinary.
+            </p>
+<button class="mt-8 bg-primary-container text-on-primary-container font-label-sm text-label-sm px-8 py-4 tracking-[0.2em] uppercase hover:bg-primary-fixed transition-colors duration-300">
+                Explore Collection
+            </button>
+</div>
+<div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-10 animate-bounce">
+<span class="material-symbols-outlined text-primary/50" data-icon="arrow_downward">arrow_downward</span>
+</div>
+</header>
+<!-- Curated Collection Carousel -->
+<section class="py-24 px-0 relative">
+<div class="px-margin-mobile mb-12 flex justify-between items-end">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Curated Exclusives</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Selected masterpieces for the discerning collector.</p>
+</div>
+</div>
+<div class="flex overflow-x-auto hide-scrollbar snap-x snap-mandatory gap-6 px-margin-mobile pb-12" id="collection-scroll">
+<!-- Card 1 -->
+<div class="snap-center shrink-0 w-[85vw] max-w-[320px] relative group">
+<div class="aspect-[4/5] bg-surface-container-low rounded-DEFAULT overflow-hidden relative border border-white/5">
+<img alt="Chronograph Series" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A sleek, minimalist chronograph watch with a matte black dial and brushed gold hands, resting on a dark slate surface. The lighting is moody and dramatic, casting sharp, elegant shadows that emphasize the watch's premium texture and flawless design. The overall aesthetic is ultra-luxury, dark mode, and highly sophisticated." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvMcQm_P86JERc9XSsIIfLWZoSEa-L6LdSET2QTw-KShtICiAl_qwWCHEgS3kB3ZZVUpk0cahZig51Qzn6fQCDkVMQM0xhJmhc09dSxqY63PqTIlPs6BIWXcRnaxRfDRjTsKGnua8QHjkrS8SAyf3Q_Y79p1NyVEjYuI4Sr7cfw3Nj8qB6vMQTKhPBjzO-fcWpcFj_Mr2pOLFTPsx25fnooBAmDMNKawKewm2hUCfCg5TWrfBwMH2325evOkMyHiPd3h3LKyZro-M"/>
+<!-- Glass Quick Buy Overlay -->
+<div class="absolute bottom-0 left-0 w-full p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-500 glass-panel flex flex-col gap-3">
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest">Chronograph X</span>
+<span class="font-body-md text-body-md text-on-surface">$12,400</span>
+</div>
+<button class="w-full border border-primary text-primary font-label-sm text-label-sm py-3 uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-colors duration-300">
+                            Add to Bag
+                        </button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="snap-center shrink-0 w-[85vw] max-w-[320px] relative group">
+<div class="aspect-[4/5] bg-surface-container-low rounded-DEFAULT overflow-hidden relative border border-white/5">
+<img alt="Vanguard Series" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A high-end luxury watch featuring a skeletonized dial exposing complex, golden internal gears against a pitch-black casing. The watch is presented on a minimalist dark pedestal in a void-like space, illuminated by a single, sharp spotlight. The image exudes exclusivity, technological mastery, and a rich, gilded dark-mode visual style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOPMfJw9it304mYA5e0xfhfZliC-g27RXllS87FLWzN0lI9bKURPI-XE0VpGeYJ5tCKmQzbZyfAv5PpXXXa_qqRiOLQ9vMuIxkhOm9UNddAaWghYkZ8cb8Xt39BCaTkOr-jLF4TFFYSR4vd1mFi7plFETM_I4RVxjWgZK71o4CvLFK4PYxAqJa_vWJdCwo5D1azjx5V0-TjjpFFjVQg1ZDpSKmvSj2672O7_-Z03R-XK4cYcy3GS0q7jEbpv8aMPmBPOfSWdHb5hw"/>
+<!-- Glass Quick Buy Overlay -->
+<div class="absolute bottom-0 left-0 w-full p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-500 glass-panel flex flex-col gap-3">
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest">Vanguard Elite</span>
+<span class="font-body-md text-body-md text-on-surface">$18,900</span>
+</div>
+<button class="w-full border border-primary text-primary font-label-sm text-label-sm py-3 uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-colors duration-300">
+                            Add to Bag
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- The Craftsmanship Narrative (Bento-style layout for mobile) -->
+<section class="px-margin-mobile py-20 bg-surface-container-lowest border-t border-white/5">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary text-center mb-16">The Master's Touch</h2>
+<div class="flex flex-col gap-unit">
+<!-- Large Image Block -->
+<div class="w-full aspect-square relative border border-white/5 rounded-DEFAULT overflow-hidden">
+<img alt="Craftsmanship" class="w-full h-full object-cover" data-alt="A close-up, macro shot of a master watchmaker's hands delicately assembling microscopic golden gears using precision tweezers. The setting is a dimly lit, high-tech atelier with a focus on extreme detail and physical layering. The aesthetic is intimate, focused, and deeply luxurious, utilizing a dark background to make the gold components pop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzwik3KJWNj8Xe6C9h7Ou32WRqbTpc98Wg6grK87xDSRRs6ltCiZDfmMshSlhAOROGvo6pmrGiQe25qYyOOV--rZVl9ejrGWGvTTylGipko15ZfwjRimyjl9RGQfnFkvV7eFd7ugF2Ha-cTkJoJP-FuZ3vduvX0GyfBd-Z24V8GA9FSFWRLQcz2xMW4vB6CPGfvF-Aoeg6-IWvvSskwAzWRj25ng3J_0YNb8yMq2GW2YINtfk_dqdxTSR6MVONIwo2sy_sEV1Gn2w"/>
+<div class="absolute inset-0 bg-black/40 p-6 flex flex-col justify-end">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-2">Heritage</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Swiss Engineered</h3>
+</div>
+</div>
+<div class="flex gap-unit">
+<!-- Small Block 1 -->
+<div class="flex-1 aspect-[4/5] bg-surface-container-low border border-white/5 p-6 flex flex-col justify-center items-center text-center">
+<span class="material-symbols-outlined text-4xl text-primary mb-4" data-icon="diamond">diamond</span>
+<span class="font-label-sm text-label-sm text-on-surface uppercase tracking-widest">Sapphire Glass</span>
+</div>
+<!-- Small Block 2 -->
+<div class="flex-1 aspect-[4/5] bg-surface-container-low border border-white/5 p-6 flex flex-col justify-center items-center text-center">
+<span class="material-symbols-outlined text-4xl text-primary mb-4" data-icon="water_drop">water_drop</span>
+<span class="font-label-sm text-label-sm text-on-surface uppercase tracking-widest">300m Depth</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer (Shared Component) -->
+<footer class="bg-surface w-full border-t border-white/5 flat no shadows py-16 px-margin-mobile md:px-margin-desktop mt-20">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter max-w-container-max mx-auto mb-16">
+<div class="col-span-2 md:col-span-1 mb-8 md:mb-0">
+<div class="font-display-lg text-headline-lg text-primary mb-6">Aura Luxe</div>
+</div>
+<div class="flex flex-col gap-4">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline transition-all duration-300" href="#">Brand Story</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline transition-all duration-300" href="#">Boutique Finder</a>
+</div>
+<div class="flex flex-col gap-4">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline transition-all duration-300" href="#">Shipping &amp; Returns</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline transition-all duration-300" href="#">Legal Policies</a>
+</div>
+<div class="flex flex-col gap-4">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline transition-all duration-300" href="#">Privacy</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline transition-all duration-300" href="#">Sustainability</a>
+</div>
+</div>
+<div class="border-t border-white/5 pt-8 text-center md:text-left">
+<p class="font-body-md text-body-md text-on-surface-variant">© 2024 Aura Luxe. All rights reserved.</p>
+</div>
+</footer>
+<script>
+        // Mobile Menu Toggle
+        const menuBtn = document.querySelector('nav button');
+        const closeBtn = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+            // small delay to allow display block to apply before animating opacity
+            setTimeout(() => {
+                mobileMenu.classList.remove('opacity-0');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('opacity-0');
+            setTimeout(() => {
+                mobileMenu.classList.add('hidden');
+            }, 300);
+            document.body.style.overflow = '';
+        });
+
+        // Simple smooth scroll hint for carousel on load (mobile)
+        document.addEventListener('DOMContentLoaded', () => {
+            const scroller = document.getElementById('collection-scroll');
+            if(window.innerWidth < 768 && scroller) {
+                setTimeout(() => {
+                    scroller.scrollBy({ left: 50, behavior: 'smooth' });
+                    setTimeout(() => {
+                        scroller.scrollBy({ left: -50, behavior: 'smooth' });
+                    }, 400);
+                }, 1500);
+            }
+        });
+    </script>
+</body></html>

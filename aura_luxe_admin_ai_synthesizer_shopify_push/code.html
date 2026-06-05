@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AURA AI - Product Synthesizer</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Sora:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#ffe088",
+                    "surface-container-lowest": "#0e0e0e",
+                    "background": "#131313",
+                    "primary-container": "#d4af37",
+                    "on-secondary-container": "#b7b5b4",
+                    "secondary": "#c8c6c5",
+                    "primary": "#f2ca50",
+                    "inverse-primary": "#735c00",
+                    "tertiary-container": "#b2b3b3",
+                    "outline": "#99907c",
+                    "surface-container-low": "#1b1b1b",
+                    "surface": "#131313",
+                    "outline-variant": "#4d4635",
+                    "inverse-on-surface": "#303030",
+                    "on-surface": "#e2e2e2",
+                    "on-tertiary-container": "#434546",
+                    "error-container": "#93000a",
+                    "on-primary-fixed": "#241a00",
+                    "surface-dim": "#131313",
+                    "on-primary": "#3c2f00",
+                    "surface-variant": "#353535",
+                    "surface-container-highest": "#353535",
+                    "error": "#ffb4ab",
+                    "on-background": "#e2e2e2",
+                    "primary-fixed-dim": "#e9c349",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "on-secondary": "#313030",
+                    "on-primary-container": "#554300",
+                    "surface-tint": "#e9c349",
+                    "surface-bright": "#393939",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "tertiary": "#cecece",
+                    "on-primary-fixed-variant": "#574500",
+                    "on-tertiary-fixed-variant": "#454747",
+                    "secondary-container": "#474746",
+                    "on-secondary-fixed-variant": "#474746",
+                    "tertiary-fixed": "#e2e2e2",
+                    "surface-container-high": "#2a2a2a",
+                    "on-surface-variant": "#d0c5af",
+                    "on-error-container": "#ffdad6",
+                    "secondary-fixed": "#e5e2e1",
+                    "surface-container": "#1f1f1f",
+                    "tertiary-fixed-dim": "#c6c6c7",
+                    "inverse-surface": "#e2e2e2",
+                    "on-tertiary": "#2f3131",
+                    "on-error": "#690005"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "margin-desktop": "80px",
+                    "margin-mobile": "20px",
+                    "container-max": "1440px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-md": [
+                            "Playfair Display"
+                    ],
+                    "headline-lg": [
+                            "Playfair Display"
+                    ],
+                    "display-lg-mobile": [
+                            "Playfair Display"
+                    ],
+                    "body-md": [
+                            "Sora"
+                    ],
+                    "body-lg": [
+                            "Sora"
+                    ],
+                    "label-sm": [
+                            "Sora"
+                    ],
+                    "display-lg": [
+                            "Playfair Display"
+                    ]
+            },
+            "fontSize": {
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "display-lg-mobile": [
+                            "40px",
+                            {
+                                    "lineHeight": "48px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.1em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "display-lg": [
+                            "64px",
+                            {
+                                    "lineHeight": "72px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        /* Custom utilities for strict design adherence */
+        .glass-panel {
+            background-color: rgba(19, 19, 19, 0.4);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 1px solid rgba(255, 255, 255, 0.05);
+            border-right: 1px solid rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Skeleton Animation */
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+        .skeleton-loader {
+            background: linear-gradient(90deg, rgba(53, 53, 53, 0.2) 25%, rgba(212, 175, 55, 0.05) 50%, rgba(53, 53, 53, 0.2) 75%);
+            background-size: 1000px 100%;
+            animation: shimmer 2s infinite linear;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex selection:bg-primary selection:text-on-primary overflow-hidden">
+<!-- Global Background Elements (Ambient Depth) -->
+<div class="fixed inset-0 pointer-events-none z-0">
+<div class="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-primary/5 blur-[120px] rounded-full mix-blend-screen"></div>
+<div class="absolute bottom-[-20%] right-[-10%] w-[60%] h-[60%] bg-primary/5 blur-[150px] rounded-full mix-blend-screen"></div>
+<div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPjxyZWN0IHdpZHRoPSI0IiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wMiIvPjwvc3ZnPg==')] opacity-20 mix-blend-overlay"></div>
+</div>
+<!-- Side Navigation (Admin Shell) -->
+<aside class="w-72 h-screen flex-shrink-0 glass-panel border-r border-white/5 flex flex-col z-20 relative shadow-[20px_0_50px_rgba(0,0,0,0.5)] hidden md:flex">
+<!-- Brand Area -->
+<div class="h-24 flex items-center px-8 border-b border-white/5">
+<h1 class="font-headline-md text-headline-md text-primary tracking-tighter uppercase">Aura Luxe</h1>
+<span class="ml-2 px-2 py-0.5 rounded-full border border-primary/30 text-primary font-label-sm text-[10px] tracking-widest mt-1">SYS</span>
+</div>
+<!-- Nav Links -->
+<nav class="flex-1 py-8 px-4 flex flex-col gap-2">
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:text-primary hover:bg-white/5 transition-all group" href="#">
+<span class="material-symbols-outlined text-xl group-hover:scale-110 transition-transform" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm uppercase tracking-widest">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:text-primary hover:bg-white/5 transition-all group" href="#">
+<span class="material-symbols-outlined text-xl group-hover:scale-110 transition-transform" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-sm uppercase tracking-widest">Catalog</span>
+</a>
+<!-- Active State -->
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg bg-primary/10 border border-primary/20 text-primary transition-all relative overflow-hidden group" href="#">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary rounded-r-full"></div>
+<span class="material-symbols-outlined icon-fill text-xl" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-label-sm uppercase tracking-widest">AI Synthesizer</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:text-primary hover:bg-white/5 transition-all group" href="#">
+<span class="material-symbols-outlined text-xl group-hover:scale-110 transition-transform" data-icon="orders">receipt_long</span>
+<span class="font-label-sm uppercase tracking-widest">Orders</span>
+</a>
+</nav>
+<!-- User/Settings -->
+<div class="p-6 border-t border-white/5">
+<a class="flex items-center gap-4 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<div class="w-10 h-10 rounded-full bg-surface-container-high border border-white/10 flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-on-surface uppercase tracking-wider">Admin User</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">System Concierge</span>
+</div>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 h-screen overflow-y-auto relative z-10">
+<!-- Top Bar (Mobile Nav & Context) -->
+<header class="h-24 w-full flex items-center justify-between px-margin-mobile md:px-margin-desktop sticky top-0 z-30 glass-panel border-b border-white/5">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-on-surface hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<div class="flex flex-col">
+<span class="font-label-sm text-primary uppercase tracking-widest mb-1">Module 04</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Product Context Synthesizer</h2>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2 group">
+<span class="material-symbols-outlined group-hover:rotate-180 transition-transform duration-500" data-icon="settings">settings</span>
+<span class="font-label-sm uppercase tracking-widest hidden lg:block">Config</span>
+</button>
+</div>
+</header>
+<!-- Canvas Body -->
+<div class="p-margin-mobile md:p-margin-desktop max-w-[1600px] mx-auto">
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-8">
+<!-- LEFT COLUMN: Input & Configuration (5 cols) -->
+<div class="xl:col-span-5 flex flex-col gap-6">
+<!-- Input Glass Card -->
+<div class="glass-panel rounded-2xl p-8 flex flex-col h-full relative overflow-hidden group">
+<!-- Subtle hover glow -->
+<div class="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="upload_file">upload_file</span>
+<h3 class="font-headline-md text-[20px] leading-tight text-on-surface">Source Material</h3>
+</div>
+<!-- Image Upload Zone -->
+<div class="relative w-full aspect-[4/3] rounded-xl border-2 border-dashed border-outline-variant hover:border-primary/50 bg-surface-container-low/30 flex flex-col items-center justify-center cursor-pointer transition-all duration-300 group/upload mb-8 overflow-hidden" id="upload-zone">
+<!-- Placeholder state -->
+<div class="flex flex-col items-center z-10 transition-opacity duration-300" id="upload-placeholder">
+<div class="w-16 h-16 rounded-full bg-surface-container border border-white/10 flex items-center justify-center mb-4 group-hover/upload:scale-110 group-hover/upload:border-primary/30 transition-all shadow-xl">
+<span class="material-symbols-outlined text-on-surface-variant group-hover/upload:text-primary transition-colors text-3xl" data-icon="add_photo_alternate">add_photo_alternate</span>
+</div>
+<span class="font-label-sm text-on-surface uppercase tracking-widest text-center">Drop High-Res Imagery<br/><span class="text-on-surface-variant text-[10px]">JPG, PNG • Max 20MB</span></span>
+</div>
+<!-- Image Preview (Hidden initially) -->
+<img alt="Product Preview" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 scale-105 group-hover/upload:scale-100" data-alt="A pristine, high-end studio product photograph of an elegant, minimalist gold wristwatch with a black leather strap. The watch rests on a dark, reflective obsidian surface, illuminated by dramatic, high-contrast spotlighting that emphasizes the polished gold casing and intricate dial details. The background is a pure, luxurious void-black, creating a moody, sophisticated glassmorphic aesthetic consistent with ultra-luxury e-commerce." id="image-preview" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC583q7V-ZFBUlKZQG64TqMPcmEggHfOtKSnrmKkLo17CCIXfWT68UEkdgB3bRyzrTkz0pcQxhqUifDpIW1FaeCM5qwWrv5mEUnWUaj8KsTIePnC6O0aroQ1IVJL1_RE_EncgQ0t6HJItxOq_8Uo9znR_Um491qTZ6XIXujj2HkF3a3KwDSNWVRgz_P3WAxpjPShnArBdyceHhKxSM7Cugz3q-dhCqtrN0CayHiOYH6XKc4f_G6PelxNB4BRpAQ8BMhc_Nbmc0i0Zw"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-300 flex items-center justify-center" id="preview-overlay">
+<span class="font-label-sm text-white uppercase tracking-widest border border-white/30 px-4 py-2 rounded-full backdrop-blur-md">Change Image</span>
+</div>
+</div>
+<!-- Product Nomenclature -->
+<div class="flex flex-col gap-2 mb-auto">
+<label class="font-label-sm text-on-surface-variant uppercase tracking-widest">Nomenclature / Base Title</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-0 py-3 font-body-lg text-on-surface placeholder:text-surface-variant transition-colors" placeholder="e.g. Aurelius Chronograph Obsidian" type="text" value="Aurelius Chronograph Obsidian"/>
+</div>
+<!-- Action Button -->
+<button class="w-full bg-primary-container hover:bg-primary text-on-primary-container font-label-sm text-[14px] uppercase tracking-[0.2em] py-5 px-8 rounded-full transition-all duration-300 hover:shadow-[0_0_30px_rgba(212,175,55,0.3)] hover:scale-[1.02] active:scale-[0.98] mt-8 relative overflow-hidden flex justify-center items-center h-[60px]" id="generate-btn" onclick="simulateGeneration()">
+<span class="flex items-center gap-3 relative z-10" id="btn-text">
+<span class="material-symbols-outlined text-[18px]" data-icon="smart_toy">smart_toy</span>
+                                Synthesize Context
+                            </span>
+<div class="hidden absolute inset-0 flex items-center justify-center bg-primary" id="btn-loader">
+<span class="material-symbols-outlined animate-spin text-on-primary text-2xl" data-icon="progress_activity">progress_activity</span>
+</div>
+</button>
+</div>
+</div>
+<!-- RIGHT COLUMN: Output Canvas (7 cols) -->
+<div class="xl:col-span-7 flex flex-col h-full">
+<div class="glass-panel rounded-2xl h-full flex flex-col relative overflow-hidden">
+<!-- Header / Tabs -->
+<div class="px-8 pt-8 pb-4 border-b border-white/5 flex gap-8 items-center justify-between">
+<div class="flex gap-8">
+<button class="font-label-sm uppercase tracking-widest text-primary border-b-2 border-primary pb-2 transition-colors">Description</button>
+<button class="font-label-sm uppercase tracking-widest text-on-surface-variant hover:text-on-surface pb-2 transition-colors">SEO Metadata</button>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-surface-variant" id="status-indicator"></span>
+<span class="font-label-sm text-on-surface-variant text-[10px] uppercase tracking-widest" id="status-text">Awaiting Input</span>
+</div>
+</div>
+<!-- Output Area -->
+<div class="p-8 flex-1 relative bg-surface-container-lowest/30 overflow-y-auto">
+<!-- Empty State -->
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center p-8 opacity-100 transition-opacity duration-500" id="output-empty">
+<span class="material-symbols-outlined text-outline-variant text-[64px] mb-6 font-light" data-icon="edit_note">edit_note</span>
+<p class="font-body-lg text-on-surface-variant max-w-md">Provide visual material and nomenclature to synthesize high-converting, SEO-ready product copy for instant Shopify distribution.</p>
+</div>
+<!-- Loading Skeleton -->
+<div class="hidden flex flex-col gap-8 w-full h-full animate-pulse" id="output-skeleton">
+<div>
+<div class="h-4 w-32 skeleton-loader rounded mb-4"></div>
+<div class="h-4 w-full skeleton-loader rounded mb-2"></div>
+<div class="h-4 w-[90%] skeleton-loader rounded mb-2"></div>
+<div class="h-4 w-[95%] skeleton-loader rounded mb-2"></div>
+<div class="h-4 w-[80%] skeleton-loader rounded"></div>
+</div>
+<div>
+<div class="h-4 w-40 skeleton-loader rounded mb-4 mt-4"></div>
+<div class="flex gap-4 items-center mb-3"><div class="h-2 w-2 rounded-full skeleton-loader"></div><div class="h-4 w-[70%] skeleton-loader rounded"></div></div>
+<div class="flex gap-4 items-center mb-3"><div class="h-2 w-2 rounded-full skeleton-loader"></div><div class="h-4 w-[85%] skeleton-loader rounded"></div></div>
+<div class="flex gap-4 items-center mb-3"><div class="h-2 w-2 rounded-full skeleton-loader"></div><div class="h-4 w-[60%] skeleton-loader rounded"></div></div>
+</div>
+</div>
+<!-- Generated Content (Hidden initially) -->
+<div class="hidden opacity-0 transition-opacity duration-700 flex flex-col gap-10" id="output-content">
+<!-- Description Section -->
+<section class="group relative">
+<div class="flex justify-between items-start mb-4">
+<h4 class="font-headline-md text-[24px] text-primary">The Narrative</h4>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-lg hover:bg-white/5 opacity-0 group-hover:opacity-100" title="Copy Text">
+<span class="material-symbols-outlined text-lg" data-icon="content_copy">content_copy</span>
+</button>
+</div>
+<p class="font-body-lg text-on-surface leading-relaxed text-[17px] font-light">
+                                        Command time with absolute precision. The Aurelius Chronograph Obsidian is a masterclass in minimalist architecture, engineered for those who move unseen but leave an undeniable mark. Forged from high-grade aerospace titanium and encased in a silhouette of pure void-black, this timepiece absorbs light while radiating quiet authority. Its dial, stripped of all unnecessary ornamentation, features subtle golden indices that emerge like stars in the deep night, offering uncompromising clarity under the sapphire crystal dome.
+                                    </p>
+</section>
+<!-- Bullet Points -->
+<section class="group relative pt-6 border-t border-white/5">
+<div class="flex justify-between items-start mb-6">
+<h4 class="font-label-sm uppercase tracking-[0.15em] text-on-surface-variant">Key Specifications</h4>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-lg hover:bg-white/5 opacity-0 group-hover:opacity-100" title="Copy Bullets">
+<span class="material-symbols-outlined text-lg" data-icon="content_copy">content_copy</span>
+</button>
+</div>
+<ul class="flex flex-col gap-4 font-body-md text-on-surface">
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary text-[16px] mt-1" data-icon="radio_button_checked">radio_button_checked</span>
+<div>
+<strong class="text-white block mb-0.5">Aerospace-Grade Titanium Casing</strong>
+<span class="text-on-surface-variant font-light text-[15px]">Ultra-lightweight yet unyielding durability, finished in matte obsidian.</span>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary text-[16px] mt-1" data-icon="radio_button_checked">radio_button_checked</span>
+<div>
+<strong class="text-white block mb-0.5">Luminous Gold Architecture</strong>
+<span class="text-on-surface-variant font-light text-[15px]">Hand-applied indices bathed in proprietary luminescent gold compound.</span>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary text-[16px] mt-1" data-icon="radio_button_checked">radio_button_checked</span>
+<div>
+<strong class="text-white block mb-0.5">Domed Sapphire Crystal</strong>
+<span class="text-on-surface-variant font-light text-[15px]">Anti-reflective coating interior mapping for absolute distortion-free viewing.</span>
+</div>
+</li>
+</ul>
+</section>
+</div>
+</div>
+<!-- Action Footer (Hidden initially) -->
+<div class="hidden px-8 py-6 border-t border-white/5 bg-surface-container-highest/20 flex justify-end gap-4" id="output-actions"><div class="flex-1 flex items-center gap-6"><div class="flex flex-col gap-1"><label class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-widest">Marketing Channels</label><div class="flex gap-2"><button class="w-8 h-8 rounded bg-surface-container border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors" title="Instagram"><span class="material-symbols-outlined text-lg">photo_camera</span></button><button class="w-8 h-8 rounded bg-surface-container border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors" title="Facebook"><span class="material-symbols-outlined text-lg">facebook</span></button><button class="w-8 h-8 rounded bg-surface-container border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors" title="Google Shopping"><span class="material-symbols-outlined text-lg">shopping_bag</span></button></div></div><div class="h-10 w-px bg-white/5 mx-2"></div><div class="flex items-center gap-3"><label class="font-label-sm text-on-surface-variant uppercase tracking-widest cursor-pointer" for="shopify-sync">Push to Shopify</label><div class="relative inline-flex items-center cursor-pointer"><input class="sr-only peer" id="shopify-sync" type="checkbox"/><div class="w-11 h-6 bg-surface-container rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div></div></div></div>
+<button class="px-6 py-3 rounded-full border border-outline-variant text-on-surface hover:text-primary hover:border-primary font-label-sm uppercase tracking-widest transition-all">Refine Tone</button>
+<button class="px-6 py-3 rounded-full bg-white/10 text-white hover:bg-white/20 font-label-sm uppercase tracking-widest transition-all flex items-center gap-2"><span class="material-symbols-outlined text-[18px]" data-icon="sync">sync</span> Sync &amp; Save to Shopify</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Micro-interaction Scripts -->
+<script>
+        // Setup initial UI states for interaction preview
+        const uploadZone = document.getElementById('upload-zone');
+        const imgPreview = document.getElementById('image-preview');
+        const uploadPlaceholder = document.getElementById('upload-placeholder');
+        const previewOverlay = document.getElementById('preview-overlay');
+
+        // Simulate image upload instantly for visual purposes
+        uploadZone.addEventListener('click', () => {
+            if(imgPreview.classList.contains('opacity-0')) {
+                uploadPlaceholder.classList.add('opacity-0');
+                setTimeout(() => {
+                    uploadPlaceholder.classList.add('hidden');
+                    imgPreview.classList.remove('opacity-0');
+                }, 300);
+            }
+        });
+
+        uploadZone.addEventListener('mouseenter', () => {
+            if(!imgPreview.classList.contains('opacity-0')) {
+                previewOverlay.classList.remove('opacity-0');
+            }
+        });
+        
+        uploadZone.addEventListener('mouseleave', () => {
+            previewOverlay.classList.add('opacity-0');
+        });
+
+        // Generate Function Logic
+        function simulateGeneration() {
+            const btnText = document.getElementById('btn-text');
+            const loader = document.getElementById('btn-loader');
+            const emptyState = document.getElementById('output-empty');
+            const skeleton = document.getElementById('output-skeleton');
+            const content = document.getElementById('output-content');
+            const actions = document.getElementById('output-actions');
+            const statusInd = document.getElementById('status-indicator');
+            const statusTxt = document.getElementById('status-text');
+
+            // 1. Loading State
+            btnText.classList.add('opacity-0');
+            setTimeout(() => { btnText.classList.add('hidden'); loader.classList.remove('hidden'); }, 300);
+            
+            emptyState.classList.add('opacity-0');
+            setTimeout(() => { emptyState.classList.add('hidden'); }, 500);
+
+            statusInd.classList.replace('bg-surface-variant', 'bg-primary');
+            statusInd.classList.add('animate-pulse');
+            statusTxt.innerText = 'Synthesizing Neural Context...';
+            statusTxt.classList.add('text-primary');
+
+            setTimeout(() => {
+                skeleton.classList.remove('hidden');
+            }, 500);
+
+            // 2. Resolve State (Simulate 3s API call)
+            setTimeout(() => {
+                loader.classList.add('hidden');
+                btnText.innerHTML = `<span class="material-symbols-outlined text-[18px]" data-icon="refresh">refresh</span> Regenerate`;
+                btnText.classList.remove('hidden', 'opacity-0');
+
+                skeleton.classList.add('hidden');
+                
+                content.classList.remove('hidden');
+                // slight delay for rendering before opacity transition
+                setTimeout(() => {
+                    content.classList.remove('opacity-0');
+                }, 50);
+
+                actions.classList.remove('hidden');
+                
+                statusInd.classList.replace('bg-primary', 'bg-[emerald]'); // Using inline style logic conceptually, but adhering to prompt: no arbitrary.
+                statusInd.style.backgroundColor = '#10B981'; // Success green for indicator
+                statusInd.classList.remove('animate-pulse');
+                statusTxt.innerText = 'Synthesis Complete';
+                statusTxt.classList.replace('text-primary', 'text-on-surface-variant');
+
+            }, 3000);
+        }
+    </script>
+</body></html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura Luxe - Checkout</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Sora:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#2f3131",
+                        "surface-container": "#1f1f1f",
+                        "error": "#ffb4ab",
+                        "on-primary": "#3c2f00",
+                        "on-primary-fixed-variant": "#574500",
+                        "surface-bright": "#393939",
+                        "inverse-primary": "#735c00",
+                        "surface-container-highest": "#353535",
+                        "surface-container-low": "#1b1b1b",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-error-container": "#ffdad6",
+                        "primary": "#f2ca50",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "on-error": "#690005",
+                        "tertiary-fixed": "#e2e2e2",
+                        "secondary": "#c8c6c5",
+                        "error-container": "#93000a",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "inverse-on-surface": "#303030",
+                        "outline": "#99907c",
+                        "on-secondary-fixed-variant": "#474746",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "surface-variant": "#353535",
+                        "on-background": "#e2e2e2",
+                        "secondary-fixed": "#e5e2e1",
+                        "tertiary-container": "#b2b3b3",
+                        "secondary-container": "#474746",
+                        "tertiary": "#cecece",
+                        "on-surface-variant": "#d0c5af",
+                        "on-primary-container": "#554300",
+                        "surface-dim": "#131313",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "on-tertiary-container": "#434546",
+                        "outline-variant": "#4d4635",
+                        "background": "#131313",
+                        "primary-fixed-dim": "#e9c349",
+                        "inverse-surface": "#e2e2e2",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "primary-container": "#d4af37",
+                        "on-secondary-container": "#b7b5b4",
+                        "on-primary-fixed": "#241a00",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-tint": "#e9c349",
+                        "on-secondary": "#313030",
+                        "primary-fixed": "#ffe088",
+                        "surface": "#131313",
+                        "on-surface": "#e2e2e2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "margin-mobile": "20px",
+                        "container-max": "1440px",
+                        "gutter": "24px",
+                        "margin-desktop": "80px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Playfair Display"],
+                        "body-lg": ["Sora"],
+                        "label-sm": ["Sora"],
+                        "display-lg": ["Playfair Display"],
+                        "body-md": ["Sora"],
+                        "headline-md": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "display-lg-mobile": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "display-lg": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        .glass-panel {
+            background: rgba(31, 31, 31, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .input-minimal {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid theme('colors.outline-variant');
+            border-radius: 0;
+            color: theme('colors.on-surface');
+            transition: border-color 0.3s ease;
+        }
+        .input-minimal:focus {
+            outline: none;
+            box-shadow: none;
+            border-bottom-color: theme('colors.primary');
+        }
+        .payment-radio:checked + div {
+            border-color: theme('colors.primary');
+            background: rgba(212, 175, 55, 0.05);
+        }
+        /* Hide scrollbar for PWA feel */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        * {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="antialiased min-h-screen flex flex-col pb-[100px]">
+<!-- Simple Header for Checkout (No full Nav shell to keep focus) -->
+<header class="fixed top-0 w-full z-50 glass-panel h-[60px] flex items-center justify-between px-margin-mobile">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]">arrow_back_ios_new</span>
+</button>
+<span class="font-display-lg-mobile text-[24px] text-primary tracking-tighter">Aura Luxe</span>
+<div class="w-[24px]"></div> <!-- Spacer -->
+</header>
+<main class="flex-grow pt-[80px] px-margin-mobile flex flex-col gap-[32px] max-w-[600px] mx-auto w-full">
+<!-- Progress Bar -->
+<div class="flex items-center justify-between relative px-[10px]">
+<div class="absolute top-1/2 left-[20px] right-[20px] h-[1px] bg-outline-variant -z-10"></div>
+<div class="absolute top-1/2 left-[20px] w-1/2 h-[1px] bg-primary -z-10"></div>
+<div class="flex flex-col items-center gap-unit bg-background px-2">
+<div class="w-[24px] h-[24px] rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase text-primary">Shipping</span>
+</div>
+<div class="flex flex-col items-center gap-unit bg-background px-2">
+<div class="w-[24px] h-[24px] rounded-full border border-primary flex items-center justify-center text-primary bg-background">
+<span class="font-label-sm text-[12px]">2</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase text-primary">Payment</span>
+</div>
+<div class="flex flex-col items-center gap-unit bg-background px-2">
+<div class="w-[24px] h-[24px] rounded-full border border-outline-variant flex items-center justify-center text-outline-variant bg-background">
+<span class="font-label-sm text-[12px]">3</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase text-outline-variant">Review</span>
+</div>
+</div>
+<!-- Order Summary Snippet -->
+<section class="glass-panel rounded-xl p-[24px] flex gap-[16px] items-center">
+<div class="w-[60px] h-[75px] bg-surface-container rounded-DEFAULT overflow-hidden relative">
+<img alt="Luxury Watch" class="w-full h-full object-cover" data-alt="A macro shot of a highly complex luxury watch dial, featuring gold accents, visible gears, and a black face. The lighting is dramatic and moody, highlighting the precise craftsmanship and metallic textures against a dark, elegant background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCokPXz74n7hyq2gZPySZfTdTuTlaYBY1jz0fpRKPijeQ7Nswo7XMvVPg9O5Uw8nq2eBcnoJv-4cfTd2fZxyJahRNL3Wv5kwrb8-SMau5d6od3jXolG4bWQsALrTfCjVjE2w0rXfAkr5uPI5V5CPIHevKFZ1iu5XusEiu22-kLxbXNBJdRXg0qpLC4dSaSSqgMQyoVOTHd9z3dCCQ6jCkF14LoRn1dYQHS-W7WFrAewbXtP-Rrx0ulXBIets0ocW7EUMjPPtye-P1w"/>
+</div>
+<div class="flex-grow">
+<h3 class="font-body-md text-body-md text-on-surface">Chronograph Obsidian</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mt-1">Ref. 4920</p>
+</div>
+<div class="text-right">
+<span class="font-body-md text-body-md text-primary">$12,500</span>
+</div>
+</section>
+<!-- Payment Methods -->
+<section class="flex flex-col gap-[16px]">
+<h2 class="font-headline-md text-[20px] text-on-surface">Payment Method</h2>
+<div class="flex flex-col gap-[12px]">
+<!-- Credit Card -->
+<label class="cursor-pointer relative">
+<input checked="" class="payment-radio sr-only" name="payment" type="radio"/>
+<div class="glass-panel rounded-xl p-[20px] border border-transparent transition-all">
+<div class="flex items-center justify-between mb-[16px]">
+<div class="flex items-center gap-[12px]">
+<span class="material-symbols-outlined text-primary">credit_card</span>
+<span class="font-body-md text-body-md">Credit Card</span>
+</div>
+<!-- Card Icons (Stripe handled) -->
+<div class="flex gap-1">
+<div class="w-8 h-5 bg-surface-container rounded flex items-center justify-center"><span class="text-[8px] font-bold">VISA</span></div>
+<div class="w-8 h-5 bg-surface-container rounded flex items-center justify-center"><span class="text-[8px] font-bold">MC</span></div>
+</div>
+</div>
+<!-- Inline Form (Active State) -->
+<div class="flex flex-col gap-[16px]">
+<input class="input-minimal w-full font-body-md text-body-md py-2" placeholder="Card Number" type="text"/>
+<div class="flex gap-[16px]">
+<input class="input-minimal w-1/2 font-body-md text-body-md py-2" placeholder="MM/YY" type="text"/>
+<input class="input-minimal w-1/2 font-body-md text-body-md py-2" placeholder="CVC" type="text"/>
+</div>
+<input class="input-minimal w-full font-body-md text-body-md py-2" placeholder="Name on Card" type="text"/>
+</div>
+</div>
+</label>
+<!-- Tap -->
+<label class="cursor-pointer relative">
+<input class="payment-radio sr-only" name="payment" type="radio"/>
+<div class="glass-panel rounded-xl p-[20px] border border-transparent transition-all flex items-center justify-between">
+<div class="flex items-center gap-[12px]">
+<span class="material-symbols-outlined text-on-surface-variant">contactless</span>
+<span class="font-body-md text-body-md">Tap Payments</span>
+</div>
+</div>
+</label>
+<!-- Tabby -->
+<label class="cursor-pointer relative">
+<input class="payment-radio sr-only" name="payment" type="radio"/>
+<div class="glass-panel rounded-xl p-[20px] border border-transparent transition-all flex items-center justify-between">
+<div class="flex items-center gap-[12px]">
+<span class="font-display-lg-mobile text-[16px] leading-none text-[#33FFCC]">tabby</span>
+<span class="font-body-md text-body-md">Split in 4</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">No interest</span>
+</div>
+</label>
+<!-- Tamara -->
+<label class="cursor-pointer relative">
+<input class="payment-radio sr-only" name="payment" type="radio"/>
+<div class="glass-panel rounded-xl p-[20px] border border-transparent transition-all flex items-center justify-between">
+<div class="flex items-center gap-[12px]">
+<span class="font-display-lg-mobile text-[16px] leading-none text-[#F6B2A8]">tamara</span>
+<span class="font-body-md text-body-md">Split in 3</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">No fees</span>
+</div>
+</label>
+</div>
+</section>
+<!-- Billing Address Toggle -->
+<section class="flex items-center justify-between py-[16px] border-t border-outline-variant mt-[16px]">
+<span class="font-body-md text-body-md text-on-surface">Billing address same as shipping</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-container peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</section>
+</main>
+<!-- Floating CTA -->
+<div class="fixed bottom-0 left-0 w-full p-margin-mobile glass-panel border-t border-white/5 z-50">
+<button class="w-full bg-primary text-on-primary font-label-sm text-label-sm uppercase tracking-widest h-[56px] rounded-DEFAULT flex items-center justify-center gap-[8px] hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+            Complete Investment
+        </button>
+</div>
+</body></html>
